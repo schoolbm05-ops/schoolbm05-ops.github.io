@@ -95,3 +95,130 @@ article.post h2{font-size:1.25rem;font-weight:600;margin:40px 0 8px}
 .breadcrumb a{color:var(--soft)}
 .callout{border-left:3px solid var(--blue);padding:4px 0 4px 18px;margin:20px 0}
 footer{max-width:680px;margin:0 auto;padding:28px 28px 48px;border-top:1px solid var(--rule);color:var(--soft);font-size:.9rem}
+
+/* ===== v3: decorated layer ===== */
+:root{--navy:#14254a;--navy-2:#1d3566;--sky:#e8f0fc;--sky-2:#cfe0f8;--sun:#f3b544;--mint:#dff3ea}
+body{background:#fbfcfe}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .page{position:relative;z-index:1}
+.hero .top{border-bottom-color:rgba(255,255,255,.14)}
+.hero .top .me{color:#fff}
+.hero .top nav a{color:rgba(255,255,255,.72)}
+.hero .top nav a:hover{color:#fff}
+.hero .intro{padding:110px 0 120px}
+.hero .intro h1{color:#fff}
+.hero .lede{color:rgba(255,255,255,.86)}
+.hero .id{color:rgba(255,255,255,.6)}
+.hero .runs{display:flex;flex-wrap:wrap;gap:10px 28px;margin:36px 0 0;padding:0;list-style:none;font-size:.95rem;color:rgba(255,255,255,.8)}
+.hero .runs li{padding-left:14px;border-left:2px solid var(--sun)}
+.drum{position:absolute;right:-180px;top:50%;transform:translateY(-46%);width:640px;height:640px;z-index:0;pointer-events:none}
+@media (max-width:900px){.drum{width:420px;height:420px;right:-200px;opacity:.55}}
+@media (prefers-reduced-motion:no-preference){.drum .spin{animation:spin 40s linear infinite;transform-origin:320px 320px}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* portfolio as a full-width gallery */
+.work{padding:88px 0 40px}
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+.work-head h2{font-size:clamp(1.8rem,3.6vw,2.4rem);font-weight:600;margin:0;line-height:1.2}
+.work-head p{color:var(--soft);margin:0;max-width:26em}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tile{background:#fff;border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tile .art{aspect-ratio:16/9;display:grid;place-items:center}
+.tile .art svg{width:72%;height:80%}
+.tile .txt{padding:22px 24px 24px}
+.tile h3{font-size:1.2rem;font-weight:600;margin:0 0 2px}
+.tile .what{color:var(--soft);font-size:.92rem;margin:0 0 10px}
+.tile p{margin:0 0 8px}
+.tile.wide{grid-column:1/-1;flex-direction:row}
+.tile.wide .art{flex:0 0 46%;aspect-ratio:auto;min-height:300px}
+.tile.wide .txt{align-self:center;padding:32px 36px;max-width:520px}
+.a-blue{background:var(--sky)} .a-mint{background:var(--mint)} .a-navy{background:var(--navy-2)} .a-sun{background:#fdf1d8} .a-sky2{background:#eef3fb}
+@media (max-width:760px){.tiles{grid-template-columns:1fr}.tile.wide{flex-direction:column}.tile.wide .art{min-height:220px}}
+
+.block{border-top-color:var(--rule)}
+.block > h2{color:var(--navy)}
+.block > h2::before{content:"";display:block;width:28px;height:3px;background:var(--sun);margin-bottom:12px;border-radius:2px}
+.posts li{transition:background .15s}
+.contact-band{background:var(--navy);color:#fff;border-radius:16px;padding:40px 44px;margin:24px 0 64px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.contact-band h2{margin:0 0 4px;font-size:1.5rem;font-weight:600}
+.contact-band p{margin:0;color:rgba(255,255,255,.75)}
+.contact-band .links a{display:inline-block;color:var(--navy);background:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;margin:4px 0 4px 8px}
+.contact-band .links a:hover{background:var(--sun)}
+
+/* ===== v4: motion ===== */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--sun),#7fa6e8);z-index:50}
+.hero .intro h1 .ln{display:block;overflow:hidden}
+.hero .intro h1 .ln span{display:inline-block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.hero .intro h1 .ln:nth-child(2) span{animation-delay:.12s}
+.hero .lede,.hero .id,.hero .runs{animation:fadeup .9s .45s cubic-bezier(.2,.8,.2,1) both}
+.hero .id{animation-delay:.6s}.hero .runs{animation-delay:.75s}
+.hero .runs li{animation:fadeup .6s both}
+.hero .runs li:nth-child(1){animation-delay:.85s}.hero .runs li:nth-child(2){animation-delay:.97s}.hero .runs li:nth-child(3){animation-delay:1.09s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.bubbles{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bubbles i{position:absolute;bottom:-60px;border-radius:50%;border:2px solid rgba(160,196,255,.45);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(255,255,255,0) 60%);animation:float linear infinite}
+@keyframes float{0%{transform:translate(0,0)}50%{transform:translate(18px,-55vh)}100%{transform:translate(-10px,-115vh);opacity:.1}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:70px;z-index:1;pointer-events:none}
+.wave svg{position:absolute;bottom:0;width:200%;height:100%}
+.wave .w1{animation:slide 14s linear infinite;opacity:.35}
+.wave .w2{animation:slide 9s linear infinite reverse}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.drum{animation:drumin 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drumin{from{opacity:0;transform:translateY(-46%) scale(.85) rotate(-25deg)}to{opacity:1;transform:translateY(-46%)}}
+.drum .spin{animation:spin 18s linear infinite}
+.drum .glint{animation:glint 4s ease-in-out infinite;transform-origin:320px 320px}
+@keyframes glint{0%,100%{transform:rotate(0)}50%{transform:rotate(25deg)}}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.tiles .reveal:nth-child(2){transition-delay:.08s}.tiles .reveal:nth-child(3){transition-delay:.16s}
+.tiles .reveal:nth-child(4){transition-delay:.08s}.tiles .reveal:nth-child(5){transition-delay:.16s}
+
+/* tiles: lift + living illustrations */
+.tile{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.tile:hover{transform:translateY(-6px);box-shadow:0 22px 40px -18px rgba(20,37,74,.35);border-color:#b9cdee}
+.tile .art{overflow:hidden;position:relative}
+.tile .art svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .art svg{transform:scale(1.06)}
+.m-drum{transform-box:fill-box;transform-origin:center;animation:spin 3.2s linear infinite}
+.tile:hover .m-drum{animation-duration:.8s}
+.m-body{transform-box:fill-box;transform-origin:50% 100%}
+.tile:hover .m-body{animation:shake .18s linear infinite}
+@keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-1.5px,.5px)}75%{transform:translate(1.5px,-.5px)}}
+.bob{transform-box:fill-box;transform-origin:center;animation:bob 3s ease-in-out infinite}
+.bob.b2{animation-delay:-1s}.bob.b3{animation-delay:-2s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.star{transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(18deg)}}
+.tile:hover .star{animation:spin 1s linear infinite}
+.count{transform-box:fill-box;transform-origin:center}
+.sign{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.scan{animation:scan 2.2s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(30px)}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.spikes{transform-box:fill-box;transform-origin:50% 100%;animation:spikes 1.6s ease-in-out infinite}
+@keyframes spikes{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.15)}}
+.playbar{transform-box:fill-box;transform-origin:left;animation:play 3s linear infinite}
+@keyframes play{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+
+.block > h2::before{transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.block.in > h2::before{width:48px}
+.posts li a{background:linear-gradient(var(--sun),var(--sun)) 0 100%/0 2px no-repeat;transition:background-size .35s}
+.posts li a:hover{background-size:100% 2px}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:var(--sky)}
+.contact-band{background:linear-gradient(120deg,#14254a,#1f3d78,#14254a);background-size:200% 200%;animation:pan 10s ease infinite}
+@keyframes pan{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.contact-band .links a{transition:transform .2s,background .2s}
+.contact-band .links a:hover{transform:translateY(-3px)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
